@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Abbie, My Valentine ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+
+      background-image:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("https://images.unsplash.com/photo-1517841905240-472988babdf9"),
+        url("https://images.unsplash.com/photo-1526045612212-70caf35c14df");
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 32px;
+      border-radius: 24px;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      animation: pop 1s ease;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      min-height: 200px;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 6px;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #fff;
+      color: #e63946;
+      font-weight: bold;
+    }
+
+    .no {
+      background: #ffd6e0;
+      color: #7a1f2b;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      animation: float 7s infinite ease-in;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="romanticMusic" autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<div class="card" id="main">
+  <h1>Abbie 🌹</h1>
+  <p>
+    From the moment you came into my life,<br>
+    everything began to feel more meaningful.<br><br>
+    Will you be my Valentine?
+  </p>
+  <button class="yes" onclick="yesClicked()">Yes 💖</button>
+  <button class="no" onclick="noClicked()">No 🙈</button>
+</div>
+
+<script>
+  const loveMessage = `
+Abbie, I don’t think you fully realize how much you mean to me.
+
+You are my peace when life feels loud, my smile when days feel heavy,
+and my warmth when the world feels cold.
+In you, I found comfort, understanding, and a love that feels safe and real.
+
+You inspire me to be better, to love deeper, and to dream bigger.
+Every little moment with you matters to me —
+your laughter, your voice, the way you care, the way you simply exist.
+
+You are not just someone I love…
+you are someone I choose, every single day.
+My heart feels at home with you.
+
+Happy Valentine’s Day, my love 🌹
+Always yours,
+— Joe
+  `;
+
+  function typeMessage(text, element, speed = 30) {
+    element.innerHTML = "";
+    let i = 0;
+    const timer = setInterval(() => {
+      element.innerHTML += text.charAt(i);
+      i++;
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+  }
+
+  function yesClicked() {
+    document.getElementById("main").innerHTML = `
+      <h1>My Heart Is Yours ❤️</h1>
+      <p id="loveText"></p>
+    `;
+    typeMessage(loveMessage, document.getElementById("loveText"), 35);
+  }
+
+  function noClicked() {
+    document.getElementById("main").innerHTML = `
+      <h1>Wait… 😌</h1>
+      <p>
+        My heart already chose you, Abbie.<br>
+        Let’s make it official 💕
+      </p>
+      <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    `;
+  }
+
+  // floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 18 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }, 500);
+</script>
+
+</body>
+</html>
